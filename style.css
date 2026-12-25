@@ -104,3 +104,65 @@ input:focus,select:focus,textarea:focus{outline:1px solid #3d1d22}
 #rel{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
 @media(min-width:820px){#rel{grid-template-columns:repeat(4,1fr)}}
 .chatbox{border:1px solid #ddd0b8;background:#fbf7ee;padding:18px;min-height:220px;margin:22px 0}
+
+/* ANDANTE v2 — fundo em degradê só de preto + menu compasso próprio */
+body{background:linear-gradient(180deg,#000 0%,#0c0c0c 28%,#050505 52%,#111 78%,#000 100%);color:#f0e8d8}
+.eyebrow{color:#c9a97e}.sub,.cardinfo p,.catcard p,.tres p,details p,.specs span{color:#b8ab94}
+.btn{background:#f0e8d8;color:#000;border-color:#f0e8d8}.btn:hover{background:#c9a97e;border-color:#c9a97e;color:#000}
+.btn.ghost{background:transparent;color:#f0e8d8;border-color:rgba(201,169,126,.6)}
+.btn.ghost:hover{background:#f0e8d8;color:#000}
+header.pagina{background:linear-gradient(180deg,rgba(12,12,12,.97),rgba(0,0,0,.94));border-bottom:1px solid rgba(201,169,126,.28);color:#f0e8d8;backdrop-filter:none}
+.faixa{background:linear-gradient(90deg,#000,#151515 50%,#000);color:#d8c9a8;border-top:1px solid rgba(201,169,126,.3);border-bottom:1px solid rgba(201,169,126,.3)}
+.filtros button{border-color:rgba(201,169,126,.55);color:#e6dbc4}
+.filtros button.on,.filtros button:hover{background:#f0e8d8;border-color:#f0e8d8;color:#000}
+.card,.catcard{background:linear-gradient(180deg,#151515,#070707)}
+.cardinfo h3,.catcard h3{color:#f0e8d8}.cardinfo b{color:#e8cf9f}
+.editorial{background:linear-gradient(180deg,#0a0a0a,#000)}
+.editorial .btn{background:#f0e8d8;color:#000;border-color:#f0e8d8}
+.atelier:after{background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.45))}
+.citacao{background:linear-gradient(160deg,#121212,#000 60%,#0d0d0d)}
+footer{background:linear-gradient(180deg,#060606,#000);border-top:1px solid rgba(201,169,126,.25)}
+table.tam th{color:#c9a97e}table.tam th,table.tam td{border-bottom:1px solid rgba(201,169,126,.25)}
+.tres div{border-top:1px solid rgba(201,169,126,.45)}
+details{border-bottom:1px solid rgba(201,169,126,.25)}
+label{color:#c9a97e}
+input,select,textarea{background:#101010;border:1px solid rgba(201,169,126,.38);color:#f0e8d8}
+input:focus,select:focus,textarea:focus{outline:1px solid #c9a97e}
+.line{border-bottom:1px solid rgba(201,169,126,.25)}.line small{color:#b8ab94}
+#aviso{background:#f0e8d8;color:#000}
+.tamanhos button{border-color:rgba(201,169,126,.55);color:#f0e8d8}
+.tamanhos button.on{background:#f0e8d8;color:#000;border-color:#f0e8d8}
+.specs div{border-bottom:1px solid rgba(201,169,126,.25)}.specs b{color:#c9a97e}
+.chatbox{border:1px solid rgba(201,169,126,.3);background:#0c0c0c}
+.miniaturas button{border-color:rgba(201,169,126,.4)}
+.miniaturas button.on{border-color:#c9a97e;outline:1px solid #c9a97e}
+/* Menu compasso: aba vertical na margem esquerda, pêndulo de metrónomo */
+.compasso{position:fixed;left:16px;top:0;z-index:60;width:38px;height:126px;padding:13px 0 11px;border:1px solid rgba(201,169,126,.5);border-top:none;border-radius:0 0 19px 19px;background:linear-gradient(180deg,#171717,#000 55%,#111);color:#f0e8d8;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 10px 26px rgba(0,0,0,.55);transition:height .35s ease}
+.compasso:hover{height:136px}
+.compasso em{writing-mode:vertical-rl;font-style:normal;font-family:Helvetica,Arial,sans-serif;font-size:9px;letter-spacing:.46em;text-indent:.1em}
+.compasso .pendulo{position:relative;width:1px;height:24px;flex:none;background:linear-gradient(#c9a97e,rgba(201,169,126,.15));transform-origin:top center;animation:balanca 1.7s ease-in-out infinite alternate}
+.compasso .pendulo i{position:absolute;left:50%;bottom:-4px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#c9a97e}
+@keyframes balanca{from{transform:rotate(17deg)}to{transform:rotate(-17deg)}}
+.compasso .batidas{display:flex;flex-direction:column;gap:5px;flex:none}
+.compasso .batidas i{width:4px;height:4px;border-radius:50%;background:rgba(240,232,216,.35);animation:batida 1.7s ease-in-out infinite}
+.compasso .batidas i:nth-child(2){animation-delay:.42s}.compasso .batidas i:nth-child(3){animation-delay:.85s}.compasso .batidas i:nth-child(4){animation-delay:1.27s}
+@keyframes batida{0%,100%{background:rgba(240,232,216,.3);transform:scale(1)}12%{background:#c9a97e;transform:scale(1.7)}}
+/* Painel do menu: entra da esquerda, links sobre linhas de pauta */
+.menu{background:linear-gradient(115deg,#000 0%,#101010 46%,#050505 76%,#161616 100%);align-items:flex-start;justify-content:center;padding:0 30px 0 66px;clip-path:inset(0 100% 0 0);transition:clip-path .65s cubic-bezier(.7,0,.2,1),opacity .4s;counter-reset:passo}
+.menu.open{clip-path:inset(0 0 0 0)}
+.menu:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 55px,rgba(201,169,126,.09) 55px 56px);pointer-events:none}
+.menu:after{content:'A';position:absolute;right:-4vw;top:50%;transform:translateY(-52%);font-size:64vh;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(201,169,126,.2);pointer-events:none}
+.menu>*{position:relative;z-index:2}
+.menu small{margin-bottom:26px}
+.menu>a{counter-increment:passo;display:flex;align-items:baseline;gap:16px;width:min(520px,80vw);padding:15px 2px;border-bottom:1px solid rgba(201,169,126,.24);transform:translateX(-38px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),padding-left .3s ease,color .3s ease}
+.menu>a:before{content:'0' counter(passo);font-family:Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:.3em;color:#c9a97e}
+.menu.open>a{transform:none}
+.menu.open>a:nth-of-type(1){transition-delay:.16s}.menu.open>a:nth-of-type(2){transition-delay:.24s}
+.menu.open>a:nth-of-type(3){transition-delay:.32s}.menu.open>a:nth-of-type(4){transition-delay:.4s}
+.menu>a:hover{color:#e8cf9f;font-style:italic;padding-left:14px}
+.menu .fechar{top:20px;right:20px;width:auto;height:auto;border-radius:99px;border:1px solid rgba(201,169,126,.6);padding:10px 18px;font-family:Helvetica,Arial,sans-serif;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#f0e8d8;background:rgba(0,0,0,.4);transition:.3s}
+.menu .fechar:hover{background:#f0e8d8;color:#000}
+.menu .menubtns{justify-content:flex-start;margin-top:32px}
+.menu .menubtns a.solid{background:#f0e8d8;color:#000;border-color:#f0e8d8}
+@media(max-width:480px){.menu{padding-left:58px}.menu>a{width:78vw}}
+@media(prefers-reduced-motion:reduce){.compasso .pendulo,.compasso .batidas i{animation:none}.menu{transition:opacity .3s}}
