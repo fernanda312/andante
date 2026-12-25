@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Produto — ANDANTE</title><meta name="description" content="ANDANTE — calçado masculino de couro de luxo. Oxford, derby, mocassins, monk e botas feitos para durar. Preços em MT."><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%233d1d22%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22%23e8dcc4%22 font-family=%22Georgia%22>A</text></svg>"><link rel="stylesheet" href="style.css?v=andante1"></head><body><header class="pagina"><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+<nav class="menu" id="menu"><button class="fechar" aria-label="Fechar">✕</button><small>ANDANTE · CALÇADO DE COURO</small>
+<a href="index.html#loja">Coleção</a><a href="index.html#atelier">O Atelier</a><a href="index.html#tamanhos">Guia de Tamanhos</a><a href="chat.html">Falar Connosco</a>
+<div class="menubtns"><a class="solid" href="conta.html" id="loginBtn">Entrar</a><a href="encomenda.html">Encomenda<span id="encCount" style="display:none"></span></a></div></nav><div class="logo"><a href="index.html">ANDANTE</a></div></header><main class="pagina"><div class="wrap"><div class="prod">
+<div class="galeria"><div class="principal"><img id="foto" alt=""></div><div class="miniaturas" id="minis"></div></div>
+<div><span class="eyebrow" id="cat"></span><h1 id="nome" style="margin-top:10px"></h1>
+<p class="sub" id="cor" style="font-style:italic"></p><p id="preco" style="font-size:22px;margin-top:14px"></p>
+<p id="desc" style="margin-top:16px;color:#4c3a2c"></p>
+<label>Tamanho (39–46)</label><div class="tamanhos" id="tamanhos"></div>
+<label>Quantidade</label><select id="qtd" style="max-width:120px"><option>1</option><option>2</option><option>3</option></select>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+<button class="btn" id="add">Adicionar à encomenda</button><button class="btn ghost" id="agora">Encomendar agora</button></div>
+<p id="msg" style="font-weight:700;margin-top:14px"></p>
+<div class="specs">
+<div><b>Material</b><span id="specMat"></span></div>
+<div><b>Proveniência</b><span>Couro de bezerro de grão inteiro de curtumes europeus selecionados; montagem artesanal em atelier parceiro, com controlo de qualidade par a par antes do envio.</span></div>
+<div><b>Construção</b><span>Costura welt cosida, sola de couro com rasto de borracha discreto, palmilha de couro e forro integral em couro.</span></div>
+<div><b>Entrega</b><span>Preparação em 24–48 horas e entrega em todo o país em 1 a 5 dias úteis, com seguimento. Caixa rígida, proteções de pano e calçadeira incluídos.</span></div>
+<div><b>Pagamento</b><span>Confirmas no telemóvel com o PIN, sem sair da encomenda. O par é enviado após a confirmação do pagamento.</span></div>
+<div><b>Garantia e troca</b><span>24 meses contra defeitos de fabrico e de costura. Troca de tamanho gratuita em 14 dias, com o par sem sinais de uso na rua.</span></div>
+</div></div></div>
+<h2 style="margin-top:70px;text-align:center">Completa o registo</h2><div id="rel"></div></div></main><footer><div class="logo">ANDANTE</div><p>Calçado masculino de couro, feito para durar.<br>Entrega em todo o país · Troca de tamanho em 14 dias</p>
+<div class="flinks"><a href="index.html#loja">Coleção</a><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div>
+<p>© 2026 ANDANTE. Todos os direitos reservados.</p></footer><script src="img-1.js?v=andante1"></script><script src="img-2.js?v=andante1"></script><script src="img-3.js?v=andante1"></script><script src="img-4.js?v=andante1"></script><script src="produtos.js?v=andante1"></script><script src="supabase.js?v=andante1"></script><script src="app.js?v=andante1"></script><script>
+var id=new URLSearchParams(location.search).get('id');
+var p=PRODUTOS.find(x=>x.id===id)||PRODUTOS[0];var tam='';
+document.title=p.nome+' — ANDANTE';
+cat.textContent=CATNOME[p.cat];nome.textContent=p.nome;cor.textContent=p.cor;preco.textContent=fmt(p.preco);desc.textContent=p.desc;
+specMat.textContent=(/camurça/i.test(p.cor)?'Camurça premium de bezerro':'Couro de bezerro de grão inteiro')+' · '+p.cor;
+var fotos=[p.img,p.img2,'detalhe'];
+foto.src=(window.IMG||{})[p.img]||'';foto.alt=p.nome;
+minis.innerHTML=fotos.map((f,i)=>'<button class="'+(i===0?'on':'')+'" data-f="'+f+'"><img src="'+((window.IMG||{})[f]||'')+'" alt=""></button>').join('');
+minis.querySelectorAll('button').forEach(b=>b.onclick=function(){foto.src=(window.IMG||{})[b.dataset.f]||'';minis.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});
+tamanhos.innerHTML=[39,40,41,42,43,44,45,46].map(t=>'<button data-t="'+t+'">'+t+'</button>').join('');
+tamanhos.querySelectorAll('button').forEach(b=>b.onclick=function(){tam=b.dataset.t;tamanhos.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));msg.textContent='';});
+function validar(){if(!tam){msg.textContent='Escolhe primeiro o tamanho (39 a 46).';tamanhos.scrollIntoView({behavior:'smooth',block:'center'});return false;}return true;}
+add.onclick=function(){if(validar())adicionar(p.id,tam,+qtd.value);};
+agora.onclick=function(){if(!validar())return;adicionar(p.id,tam,+qtd.value);location.href='encomenda.html';};
+var rel=PRODUTOS.filter(x=>x.cat===p.cat&&x.id!==p.id).concat(PRODUTOS.filter(x=>x.cat!==p.cat)).slice(0,4);
+document.getElementById('rel').innerHTML=rel.map(cardHTML).join('');
+</script></body></html>
